@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            padding: 40px 16px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a1a2e;
+            margin-bottom: 32px;
+            font-size: 26px;
+        }
+
+        .contenedor {
+            display: flex;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        /* PRODUCTOS */
+        .productos {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .productos h2 {
+            font-size: 16px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .producto {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .producto-emoji {
+            font-size: 32px;
+        }
+
+        .producto-info {
+            flex: 1;
+        }
+
+        .producto-nombre {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .producto-precio {
+            color: #6c63ff;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .btn-agregar {
+            padding: 8px 16px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .btn-agregar:hover {
+            background: #574fd6;
+        }
+
+        /* CARRITO */
+        .carrito {
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 40px;
+        }
+
+        .carrito h2 {
+            font-size: 16px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #listaCarrito {
+            list-style: none;
+            min-height: 80px;
+            margin-bottom: 16px;
+        }
+
+        .item-carrito {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .item-nombre {
+            flex: 1;
+            color: #333;
+        }
+
+        .item-precio {
+            color: #6c63ff;
+            font-weight: 600;
+            margin: 0 12px;
+        }
+
+        .btn-eliminar {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .btn-eliminar:hover {
+            color: #ef4444;
+        }
+
+        .carrito-vacio {
+            text-align: center;
+            color: #ccc;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        .total-container {
+            border-top: 2px solid #f0f0f0;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-label {
+            font-size: 15px;
+            color: #666;
+        }
+
+        #total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tienda</h1>
+
+    <div class="contenedor">
+
+        <div class="productos">
+            <h2>Productos</h2>
+
+            <div class="producto" data-nombre="Laptop" data-precio="1500">
+                <span class="producto-emoji">💻</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Laptop</p>
+                    <p class="producto-precio">$1500</p>
+                </div>
+                <button class="btn-agregar">+ Agregar</button>
+            </div>
+
+            <div class="producto" data-nombre="Celular" data-precio="800">
+                <span class="producto-emoji">📱</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Celular</p>
+                    <p class="producto-precio">$800</p>
+                </div>
+                <button class="btn-agregar">+ Agregar</button>
+            </div>
+
+            <div class="producto" data-nombre="Auriculares" data-precio="120">
+                <span class="producto-emoji">🎧</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Auriculares</p>
+                    <p class="producto-precio">$120</p>
+                </div>
+                <button class="btn-agregar">+ Agregar</button>
+            </div>
+
+            <div class="producto" data-nombre="Teclado" data-precio="85">
+                <span class="producto-emoji">⌨️</span>
+                <div class="producto-info">
+                    <p class="producto-nombre">Teclado</p>
+                    <p class="producto-precio">$85</p>
+                </div>
+                <button class="btn-agregar">+ Agregar</button>
+            </div>
+
+        </div>
+
+        <div class="carrito">
+            <h2>🛒 Carrito</h2>
+            <ul id="listaCarrito">
+                <p class="carrito-vacio" id="carritoVacio">Tu carrito esta vacio</p>
+            </ul>
+            <div class="total-container">
+                <span class="total-label">Total:</span>
+                <span id="total">$0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/carrito.js"></script>
+</body>
+</html>
